@@ -18,7 +18,7 @@ every 5 minutes, including at the end.
    on Node's built-in runner, with no Jest, simulator, real timers or network.
 7. **Commit often**: after every green cycle. Never use `--no-verify`.
 
-## The panel ("the tri")
+## The panel
 
 Before acting on any decision about behaviour, architecture, dependencies or tooling, put it to
 three subagents, launched in parallel so they cannot influence each other:

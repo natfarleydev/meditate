@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addFiveMinutes, timeLeft } from './session.ts';
+import { addFiveMinutes, bellDue, timeLeft } from './session.ts';
 
 const IDLE = 0;
 const NOON = Date.UTC(2026, 0, 1, 12, 0);
@@ -25,4 +25,20 @@ test('there is no time left before a session starts or once it ends', () => {
   assert.equal(timeLeft(IDLE, NOON), null);
   assert.equal(timeLeft(at(5), at(5)), null);
   assert.equal(timeLeft(at(5), at(9)), null);
+});
+
+test('the bell is due when the time left passes a multiple of 5 minutes', () => {
+  assert.equal(bellDue(at(10), at(4, 59), at(5)), true);
+  assert.equal(bellDue(at(10), at(9, 59), at(10)), true);
+});
+
+test('the bell is not due between multiples, or again on the next tick', () => {
+  assert.equal(bellDue(at(10), at(2), at(3)), false);
+  assert.equal(bellDue(at(10), at(5), at(5, 1)), false);
+});
+
+test('adding time neither rings the bell nor moves the next one', () => {
+  const extended = addFiveMinutes(at(5), at(1, 40));
+  assert.equal(bellDue(extended, at(1, 40), at(1, 41)), false);
+  assert.equal(bellDue(extended, at(4, 59), at(5)), true);
 });

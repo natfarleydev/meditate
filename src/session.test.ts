@@ -14,3 +14,9 @@ test('pressing again adds 5 minutes to the time left', () => {
   const endsAt = addFiveMinutes(IDLE, NOON);
   assert.equal(timeLeft(addFiveMinutes(endsAt, at(1, 40)), at(1, 40)), '8:20');
 });
+
+test('part of a second counts as a whole one, so the display starts at 5:00 and ends on the bell', () => {
+  const endsAt = addFiveMinutes(IDLE, NOON);
+  assert.equal(timeLeft(endsAt, NOON + 250), '5:00');
+  assert.equal(timeLeft(endsAt, at(4, 59) + 750), '0:01');
+});

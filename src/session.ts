@@ -4,6 +4,6 @@ export const addFiveMinutes = (endsAt: number, now: number) =>
   Math.max(now, endsAt) + FIVE_MINUTES;
 
 export function timeLeft(endsAt: number, now: number) {
-  const seconds = (endsAt - now) / 1000;
+  const seconds = Math.ceil((endsAt - now) / 1000);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }

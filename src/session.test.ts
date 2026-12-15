@@ -42,3 +42,8 @@ test('adding time neither rings the bell nor moves the next one', () => {
   assert.equal(bellDue(extended, at(1, 40), at(1, 41)), false);
   assert.equal(bellDue(extended, at(4, 59), at(5)), true);
 });
+
+test('the bell stays silent before a session starts and after it ends', () => {
+  assert.equal(bellDue(IDLE, at(4, 59), at(5)), false);
+  assert.equal(bellDue(at(10), at(14, 59), at(15)), false);
+});

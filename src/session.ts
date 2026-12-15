@@ -9,7 +9,8 @@ export function timeLeft(endsAt: number, now: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-const intervalsLeft = (endsAt: number, now: number) => Math.ceil((endsAt - now) / FIVE_MINUTES);
+const intervalsLeft = (endsAt: number, now: number) =>
+  Math.max(0, Math.ceil((endsAt - now) / FIVE_MINUTES));
 
 export const bellDue = (endsAt: number, lastTick: number, now: number) =>
   intervalsLeft(endsAt, now) < intervalsLeft(endsAt, lastTick);

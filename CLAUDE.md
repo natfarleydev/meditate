@@ -1,8 +1,9 @@
 # Meditate
 
-A meditation timer for Android, iOS and web. One full-screen nature photo, one central button.
-Each press adds 5 minutes and the first press starts the session. A bell rings at the start and
-every 5 minutes, including at the end.
+A meditation timer for Android, iOS and web. One full-screen nature photo with a central
+"+5 min" button. Each press adds 5 minutes and the first press starts the session. While a session
+runs, the time left shows above the button and a Stop button shows below it. A bell rings at the
+start and every 5 minutes, including at the end.
 
 ## Principles
 

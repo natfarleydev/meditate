@@ -1,4 +1,4 @@
-import { useAudioPlayer } from 'expo-audio';
+import { setAudioModeAsync, useAudioPlayer } from 'expo-audio';
 import { useKeepAwake } from 'expo-keep-awake';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -6,6 +6,9 @@ import { ImageBackground, Pressable, StyleSheet, Text, View } from 'react-native
 import { addFiveMinutes, bellDue, bellDueOnPress, timeLeft } from './src/session.ts';
 
 const NO_SESSION = 0;
+
+// Without this, the iPhone silent switch mutes the bells.
+void setAudioModeAsync({ playsInSilentMode: true });
 
 export default function App() {
   useKeepAwake();

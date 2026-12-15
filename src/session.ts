@@ -14,3 +14,6 @@ const intervalsLeft = (endsAt: number, now: number) =>
 
 export const bellDue = (endsAt: number, lastTick: number, now: number) =>
   intervalsLeft(endsAt, now) < intervalsLeft(endsAt, lastTick);
+
+export const bellDueOnPress = (endsAt: number, lastTick: number, now: number) =>
+  now >= endsAt || bellDue(endsAt, lastTick, now);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { addFiveMinutes, bellDue, timeLeft } from './session.ts';
+import { addFiveMinutes, bellDue, bellDueOnPress, timeLeft } from './session.ts';
 
 const IDLE = 0;
 const NOON = Date.UTC(2026, 0, 1, 12, 0);
@@ -46,4 +46,10 @@ test('adding time neither rings the bell nor moves the next one', () => {
 test('the bell stays silent before a session starts and after it ends', () => {
   assert.equal(bellDue(IDLE, at(4, 59), at(5)), false);
   assert.equal(bellDue(at(10), at(14, 59), at(15)), false);
+});
+
+test('pressing rings the bell only when it starts a session or lands on a bell not yet rung', () => {
+  assert.equal(bellDueOnPress(IDLE, at(1), at(2)), true);
+  assert.equal(bellDueOnPress(at(10), at(2), at(2, 1)), false);
+  assert.equal(bellDueOnPress(at(10), at(4, 59) + 900, at(5) + 50), true);
 });

@@ -20,3 +20,9 @@ test('part of a second counts as a whole one, so the display starts at 5:00 and 
   assert.equal(timeLeft(endsAt, NOON + 250), '5:00');
   assert.equal(timeLeft(endsAt, at(4, 59) + 750), '0:01');
 });
+
+test('there is no time left before a session starts or once it ends', () => {
+  assert.equal(timeLeft(IDLE, NOON), null);
+  assert.equal(timeLeft(at(5), at(5)), null);
+  assert.equal(timeLeft(at(5), at(9)), null);
+});

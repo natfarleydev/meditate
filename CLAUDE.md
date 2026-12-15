@@ -4,35 +4,42 @@ A meditation timer for Android, iOS and web. One full-screen nature photo, one c
 Each press adds 5 minutes and the first press starts the session. A bell rings at the start and
 every 5 minutes, including at the end.
 
-## Non-negotiables
+## Principles
 
-1. **Completely offline.** No backend, network requests, analytics, accounts, remote assets or
-   over-the-air updates. Photos and audio are bundled. The web build makes itself available offline
-   after the first visit.
-2. **TDD exclusively.** Use `/tdd`: one failing test, the least code to pass, repeat. Never write
+1. **Simple, bulletproof code.** This outranks everything below except the user's instructions.
+   Prefer fewer moving parts over more features. If it can break and nobody asked for it, remove it.
+2. **Always use `/ponytail`**, on every task, at its default level.
+3. **The panel decides.** See below. No unanimous yes, no change.
+4. **Completely offline.** No backend, network requests, analytics, accounts, remote assets or
+   over-the-air updates. Photos and audio are bundled.
+5. **TDD exclusively.** Use `/tdd`: one failing test, the least code to pass, repeat. Never write
    logic before its failing test.
-3. **Fast tests.** The whole suite stays under 2 seconds because it runs on every commit. Tests run
-   on Node's built-in runner, with no Jest, simulator, real timers or network. If something is slow to test, move its
-   decisions into the functional core.
-4. **Smallest complete change.** Use `/ponytail` on every coding task.
-5. **Commit often**: after every green cycle. Never use `--no-verify`.
+6. **Fast tests.** The whole suite stays under 2 seconds because it runs on every commit. Tests run
+   on Node's built-in runner, with no Jest, simulator, real timers or network.
+7. **Commit often**: after every green cycle. Never use `--no-verify`.
+
+## The panel
+
+Before acting on any decision about behaviour, architecture, dependencies or tooling, put it to
+three subagents, launched in parallel so they cannot influence each other:
+
+- **Skeptic**: assumes it is unnecessary or will break. Looks for what to delete.
+- **Go man**: wants to ship. Looks for what is blocking a working app.
+- **Moderate**: weighs both against what the user actually asked for.
+
+Give all three the same neutral proposal, including the alternatives and the option of doing
+nothing. Each answers YES or NO with a reason. Act only if all three say YES. On a NO, change the
+proposal to answer the objection and ask again, or drop it. Never outvote or ignore a NO.
+
+The user's explicit instructions are already decided and are not put to a vote. Neither are the
+steps that carry out an approved decision, such as naming, individual tests and commits.
+
+## Scope
+
+Decided by the user: the screen stays on during a session. There is no background playback, media
+notification or handling of interruptions such as phone calls.
 
 ## Architecture: functional core, thin shell
-
-**The track is the timer.** `assets/bells.m4a` is 2 hours of silence with a bell every 5 minutes.
-Time remaining is the distance from the playback position to the final bell. Adding 5 minutes seeks
-back 5 minutes, which always keeps the bells in phase. The operating system's audio player keeps
-time, so sessions survive a locked screen.
-
-- Never use `setTimeout`, `setInterval`, `Date.now()` or notifications to keep session time.
-- Never store time remaining. Derive it from the playback position.
-
-| Where | What | Rules |
-|---|---|---|
-| `src/session.ts` | Functional core: all session rules and display text | No React, React Native or Expo imports |
-| `App.tsx` | Shell: wires expo-audio to the core and renders | No decisions worth testing |
-| `web/sw.js` | Service worker that serves the web build offline | Plain JS, no dependencies |
-| `scripts/` | Build-time tools | Never imported by the app |
 
 ### Style
 

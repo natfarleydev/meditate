@@ -1,0 +1,8 @@
+const FIVE_MINUTES = 5 * 60 * 1000;
+
+export const addFiveMinutes = (endsAt: number, now: number) => now + FIVE_MINUTES;
+
+export function timeLeft(endsAt: number, now: number) {
+  const seconds = (endsAt - now) / 1000;
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}

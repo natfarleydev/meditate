@@ -41,10 +41,23 @@ notification or handling of interruptions such as phone calls.
 
 ## Architecture: functional core, thin shell
 
+Approved by the panel on 2026-12-15.
+
+**The only session state is `endsAt`, a timestamp.** A press sets it to `max(now, endsAt)` plus
+5 minutes. Everything else is derived from `endsAt` and the current time, so a late tick can never
+make the timer drift. Never store time remaining or count ticks.
+
+| Where | What | Rules |
+|---|---|---|
+| `src/session.ts` | Functional core: all session rules and display text | Pure. No imports from React, React Native or Expo, and no `Date.now()` |
+| `App.tsx` | Shell: clock, bell, keep-awake and rendering | As few decisions as possible |
+| `web/sw.js` | Service worker that serves the web build offline | Plain JS, no dependencies |
+| `scripts/` | Build-time tools | Never imported by the app |
+
 ### Style
 
 - Pure functions over plain, immutable data. No classes.
-- Pass effects in as arguments. `session.ts` takes a player; it never creates one.
+- Pass the current time in as an argument.
 - Function components only. Derive during render; use `useEffect` only to sync with something
   outside React.
 - No state library, router, styling library or context until a second screen truly needs one.
@@ -54,7 +67,7 @@ notification or handling of interruptions such as phone calls.
 
 Test only here:
 
-1. **`src/session.ts`**, with a fake player. Catches wrong times, lost presses and out-of-phase bells.
+1. **`src/session.ts`**. Catches wrong times, lost presses and missed or repeated bells.
 2. **`web/sw.js`**, by sending it fetch events. Catches offline and audio-seeking failures.
 
 Expected values are literals from the spec, never recomputed from the code. Rendering and real
@@ -75,7 +88,6 @@ npm run test:watch     # keep this running during TDD
 npm run typecheck
 npm start              # dev server
 npm run build:web      # offline-capable web build in dist/
-npm run build:bells    # regenerate the track (needs ffmpeg)
 ```
 
 `npm install` enables the pre-commit hook in `.githooks/`, which runs the tests and typecheck.

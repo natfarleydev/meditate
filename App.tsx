@@ -41,7 +41,11 @@ export default function App() {
   }
 
   return (
-    <ImageBackground source={require('./assets/forest.jpg')} style={styles.screen}>
+    <ImageBackground
+      source={require('./assets/forest.jpg')}
+      style={styles.screen}
+      imageStyle={styles.photo}
+    >
       <StatusBar style="light" />
       <View style={styles.above}>
         {running && (
@@ -75,6 +79,8 @@ export default function App() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', backgroundColor: '#14210f' },
+  // Web otherwise draws the photo at its full pixel size.
+  photo: { width: '100%', height: '100%' },
   // Equal space above and below keeps the +5 button central whether or not a session is running.
   above: { flex: 1, justifyContent: 'flex-end', paddingBottom: 32 },
   below: { flex: 1, paddingTop: 32 },

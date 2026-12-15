@@ -21,26 +21,29 @@ every 5 minutes, including at the end.
 ## The panel
 
 Before acting on any decision about behaviour, architecture, dependencies or tooling, put it to
-three subagents, launched in parallel so they cannot influence each other:
+five subagents, launched in parallel so they cannot influence each other:
 
 - **Skeptic**: assumes it is unnecessary or will break. Looks for what to delete.
 - **Go man**: wants to ship. Looks for what is blocking a working app.
 - **Moderate**: weighs both against what the user actually asked for.
+- **NN/g advisor**: judges usability by Nielsen Norman Group's published heuristics, such as visible
+  status, user control, error prevention and accessibility. Names the heuristic behind each point.
+- **Robustness QA**: prefers architectures that minimise error states, making a failure impossible
+  rather than handling it. Asks what states exist and which could be removed.
 
-Give all three the same neutral proposal, including the alternatives and the option of doing
-nothing. Each answers YES or NO with a reason. Act only if all three say YES. On a NO, change the
+Give all five the same neutral proposal, including the alternatives and the option of doing
+nothing. Each answers YES or NO with a reason. Act only if all five say YES. On a NO, change the
 proposal to answer the objection and ask again, or drop it. Never outvote or ignore a NO.
 
-**They also propose.** Each may suggest ideas to the other two: the Skeptic something simpler, the Go
-man something bolder, the Moderate whatever closes a gap with what the user asked for. A suggestion
+**They also propose.** Each may suggest ideas to the others from their own point of view. A suggestion
 needs the same unanimous yes.
 
 **They debate with `/grill-with-docs`**, grilling each other instead of the user:
 
-- Anyone can add a question. Questions are shared with all three.
+- Anyone can add a question. Questions are shared with all five.
 - One question at a time, even though the skill normally asks several per round. Settle it before
   opening the next.
-- All three answer. If they disagree, each sees the others' reasons and answers again. If they still
+- All five answer. If they disagree, each sees the others' reasons and answers again. If they still
   disagree after that, the idea is dropped.
 - Write settled terms into `GLOSSARY.md`, and an ADR in `docs/adr/` only when the skill calls for one.
 

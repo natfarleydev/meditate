@@ -18,7 +18,7 @@ every 5 minutes, including at the end.
    on Node's built-in runner, with no Jest, simulator, real timers or network.
 7. **Commit often**: after every green cycle. Never use `--no-verify`.
 
-## The panel
+## The panel ("the tri")
 
 Before acting on any decision about behaviour, architecture, dependencies or tooling, put it to
 three subagents, launched in parallel so they cannot influence each other:
@@ -30,6 +30,19 @@ three subagents, launched in parallel so they cannot influence each other:
 Give all three the same neutral proposal, including the alternatives and the option of doing
 nothing. Each answers YES or NO with a reason. Act only if all three say YES. On a NO, change the
 proposal to answer the objection and ask again, or drop it. Never outvote or ignore a NO.
+
+**They also propose.** Each may suggest ideas to the other two: the Skeptic something simpler, the Go
+man something bolder, the Moderate whatever closes a gap with what the user asked for. A suggestion
+needs the same unanimous yes.
+
+**They debate with `/grill-with-docs`**, grilling each other instead of the user:
+
+- Anyone can add a question. Questions are shared with all three.
+- One question at a time, even though the skill normally asks several per round. Settle it before
+  opening the next.
+- All three answer. If they disagree, each sees the others' reasons and answers again. If they still
+  disagree after that, the idea is dropped.
+- Write settled terms into `GLOSSARY.md`, and an ADR in `docs/adr/` only when the skill calls for one.
 
 The user's explicit instructions are already decided and are not put to a vote. Neither are the
 steps that carry out an approved decision, such as naming, individual tests and commits.

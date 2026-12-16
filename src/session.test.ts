@@ -21,10 +21,15 @@ test('part of a second counts as a whole one, so the display starts at 5:00 and 
   assert.equal(timeLeft(endsAt, at(4, 59) + 750), '0:01');
 });
 
-test('there is no time left before a session starts or once it ends', () => {
+test('there is no time left before a session starts, or once its 17 second ending has rung out', () => {
   assert.equal(timeLeft(IDLE, NOON), null);
-  assert.equal(timeLeft(at(5), at(5)), null);
+  assert.equal(timeLeft(at(5), at(5, 17)), null);
   assert.equal(timeLeft(at(5), at(9)), null);
+});
+
+test('the timer stays at 0:00 for the 17 seconds the ending rings', () => {
+  assert.equal(timeLeft(at(5), at(5)), '0:00');
+  assert.equal(timeLeft(at(5), at(5, 16) + 999), '0:00');
 });
 
 test('the bell is due when the time left passes a multiple of 5 minutes', () => {

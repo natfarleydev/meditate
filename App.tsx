@@ -113,6 +113,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   addText: { color: '#fff', fontSize: 32, fontWeight: '300' },
   stop: {
@@ -121,7 +123,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32,
     borderRadius: 24,
     backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   stopText: { color: '#fff', fontSize: 18 },
-  pressed: { opacity: 0.7 },
+  pressed: { opacity: 0.7, transform: [{ scale: 0.96 }] },
 });

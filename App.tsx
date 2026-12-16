@@ -83,8 +83,8 @@ export default function App() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', backgroundColor: '#14210f' },
-  // Web otherwise draws the photo at its full pixel size.
-  photo: { width: '100%', height: '100%' },
+  // Web otherwise draws the photo at its full pixel size. Opacity darkens it so the time is readable.
+  photo: { width: '100%', height: '100%', opacity: 0.65 },
   // Equal space above and below keeps the +5 button central whether or not a session is running.
   above: { flex: 1, justifyContent: 'flex-end', paddingBottom: 32 },
   below: { flex: 1, paddingTop: 32 },

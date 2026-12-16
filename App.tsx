@@ -36,7 +36,8 @@ export default function App() {
   function press() {
     const now = Date.now();
     if (bellDueOnPress(endsAt, lastTick, now)) ring();
-    setEndsAt(addFiveMinutes(endsAt, now));
+    // Reads the latest value, so a second press before the next render still counts.
+    setEndsAt((latest) => addFiveMinutes(latest, now));
     setLastTick(now);
   }
 

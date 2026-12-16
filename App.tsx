@@ -90,8 +90,9 @@ const styles = StyleSheet.create({
   below: { flex: 1, paddingTop: 32 },
   time: { color: '#fff', fontSize: 72, fontWeight: '200', fontVariant: ['tabular-nums'] },
   add: {
-    width: 176,
-    height: 84,
+    minWidth: 176,
+    minHeight: 84,
+    paddingHorizontal: 24,
     borderRadius: 42,
     alignItems: 'center',
     justifyContent: 'center',

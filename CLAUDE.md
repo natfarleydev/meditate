@@ -67,6 +67,7 @@ notification or handling of interruptions such as phone calls.
   enough behind the time for white text instead.
 - Asking the browser to keep the screen on again after a tab switch. Known limit: reload the page
   before a session if the tab was hidden.
+- Dimming the photo between bells.
 
 ## Architecture: functional core, thin shell
 

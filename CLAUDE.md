@@ -72,6 +72,9 @@ notification or handling of interruptions such as phone calls.
 - A different screen reader label on the +5 min button when idle. "Add 5 minutes" is true in both states.
 - A stronger fade or a highlight while a button is pressed. The 0.7 fade already shows the press.
 
+**Photos come only from unsplash.com**, under the free Unsplash License. No other source, even a freely licensed one, and no
+Unsplash+ photos, which have a different licence. Credit each one in `README.md`.
+
 ## Architecture: functional core, thin shell
 
 Approved by the panel on 2026-12-15.

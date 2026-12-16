@@ -18,7 +18,7 @@ A simple meditation timer. One photo, one button, a bell every 5 minutes. It wor
 
 1. Press **+5 min** to start. A bell rings.
 2. Press it again for each extra 5 minutes.
-3. The bell rings every 5 minutes, and at the end.
+3. The bell rings every 5 minutes. At the end it strikes three times.
 4. Press **Stop** to finish early.
 
 Keep the app open during a session. The screen stays on by itself.
@@ -44,6 +44,15 @@ The APK is built and attached to it automatically.
 [CC0 1.0](LICENSE): public domain, so do what you like with it. These parts belong to others and keep their own terms:
 
 - `assets/forest.jpg`, also seen in `docs/`: photo by [Sebastian Unrau](https://unsplash.com/photos/trees-on-forest-with-sun-rays-sp-p7uuT0tw), under the [Unsplash License](https://unsplash.com/license).
+- `assets/photos/forest-2.jpg`: photo by [jplenio](https://unsplash.com/@jplenio) on [Unsplash](https://unsplash.com/photos/green-grass-field-with-trees-during-daytime-Z6E4rJemy24).
+- `assets/photos/forest-3.jpg`: photo by [caspian_dahlstrom](https://unsplash.com/@caspian_dahlstrom) on [Unsplash](https://unsplash.com/photos/sunlight-on-mossy-forest-rocks-xXbaTOP31M4).
+- `assets/photos/forest-4.jpg`: photo by [cherstve_pechivo](https://unsplash.com/@cherstve_pechivo) on [Unsplash](https://unsplash.com/photos/a-winding-path-through-a-lush-green-forest-ohRYyfLUt-A).
+- `assets/photos/forest-6.jpg`: photo by [prphotography262](https://unsplash.com/@prphotography262) on [Unsplash](https://unsplash.com/photos/a-trail-in-the-middle-of-a-forest-with-lots-of-trees-_0QWCZdgYPg).
+- `assets/photos/forest-7.jpg`: photo by [sokil](https://unsplash.com/@sokil) on [Unsplash](https://unsplash.com/photos/pine-trees-in-sunlit-forest-PJW6s4p4BJ4).
+- `assets/photos/forest-8.jpg`: photo by [avrusov](https://unsplash.com/@avrusov) on [Unsplash](https://unsplash.com/photos/gravel-path-through-dense-forest-s9MloF4NHOw).
+- `assets/photos/forest-10.jpg`: photo by [ospreyivy](https://unsplash.com/@ospreyivy) on [Unsplash](https://unsplash.com/photos/lush-green-forest-with-moss-covered-trees-and-ferns-P_DwX8uAEtc).
+- `assets/photos/forest-11.jpg`: photo by [tom_66](https://unsplash.com/@tom_66) on [Unsplash](https://unsplash.com/photos/a-tranquil-stream-flows-through-a-sun-dappled-forest-FkxwAh8JAQ4).
+- `assets/photos/forest-12.jpg`: photo by [joseportiz](https://unsplash.com/@joseportiz) on [Unsplash](https://unsplash.com/photos/a-dirt-path-winds-through-a-dense-forest-5C9TtB9MB0A).
 - The app icons in `assets/`: Expo's placeholder icons.
 - `.claude/skills/`: MIT, by [Matt Pocock](.claude/skills/LICENSE-mattpocock) and [DietrichGebert](.claude/skills/LICENSE-ponytail).
 

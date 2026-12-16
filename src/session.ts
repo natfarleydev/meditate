@@ -17,3 +17,9 @@ export const bellDue = (endsAt: number, lastTick: number, now: number) =>
 
 export const bellDueOnPress = (endsAt: number, lastTick: number, now: number) =>
   now >= endsAt || bellDue(endsAt, lastTick, now);
+
+// The ending strikes three times, even when a late tick has skipped past it.
+export const strikesDue = (endsAt: number, lastTick: number, now: number) => {
+  if (lastTick < endsAt && now >= endsAt) return 3;
+  return bellDue(endsAt, lastTick, now) ? 1 : 0;
+};

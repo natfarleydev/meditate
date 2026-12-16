@@ -3,9 +3,24 @@ import { useKeepAwake } from 'expo-keep-awake';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { ImageBackground, Pressable, StyleSheet, Text, View } from 'react-native';
-import { addFiveMinutes, bellDue, bellDueOnPress, timeLeft } from './src/session.ts';
+import { addFiveMinutes, bellDueOnPress, strikesDue, timeLeft } from './src/session.ts';
 
 const NO_SESSION = 0;
+// One photo is chosen when the app opens and stays for the whole run.
+const photos = [
+  require('./assets/forest.jpg'),
+  require('./assets/photos/forest-2.jpg'),
+  require('./assets/photos/forest-3.jpg'),
+  require('./assets/photos/forest-4.jpg'),
+  require('./assets/photos/forest-6.jpg'),
+  require('./assets/photos/forest-7.jpg'),
+  require('./assets/photos/forest-8.jpg'),
+  require('./assets/photos/forest-10.jpg'),
+  require('./assets/photos/forest-11.jpg'),
+  require('./assets/photos/forest-12.jpg'),
+];
+const photo = photos[Math.floor(Math.random() * photos.length)];
+
 
 // Without this, the iPhone silent switch mutes the bells.
 void setAudioModeAsync({ playsInSilentMode: true });
@@ -18,16 +33,17 @@ export default function App() {
   const time = timeLeft(endsAt, lastTick);
   const running = time !== null;
 
-  function ring() {
-    void bell.seekTo(0);
-    bell.play();
+  // One sound holds three strikes at 0, 4 and 8 seconds. Seeking to 0 plays all three; 7.95 plays the last alone.
+  function ring(strikes: 1 | 3) {
+    void bell.seekTo(strikes === 3 ? 0 : 7.95, 0, 0).then(() => bell.play());
   }
 
   useEffect(() => {
     if (!running) return;
     const timeout = setTimeout(() => {
       const now = Date.now();
-      if (bellDue(endsAt, lastTick, now)) ring();
+      const strikes = strikesDue(endsAt, lastTick, now);
+      if (strikes) ring(strikes);
       setLastTick(now);
     }, 250);
     return () => clearTimeout(timeout);
@@ -35,7 +51,7 @@ export default function App() {
 
   function press() {
     const now = Date.now();
-    if (bellDueOnPress(endsAt, lastTick, now)) ring();
+    if (bellDueOnPress(endsAt, lastTick, now)) ring(1);
     // Reads the latest value, so a second press before the next render still counts.
     setEndsAt((latest) => addFiveMinutes(latest, now));
     setLastTick(now);
@@ -43,7 +59,7 @@ export default function App() {
 
   return (
     <ImageBackground
-      source={require('./assets/forest.jpg')}
+      source={photo}
       style={styles.screen}
       imageStyle={styles.photo}
     >

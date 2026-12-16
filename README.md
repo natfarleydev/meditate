@@ -6,7 +6,7 @@ A simple meditation timer. One photo, one button, a bell every 5 minutes. It wor
 
 <p>
   <img src="docs/idle.jpg" width="240" alt="Before a session: a forest photo with a +5 min button in the middle">
-  <img src="docs/running.jpg" width="240" alt="During a session: 19:41 left above the +5 min button, with a Stop button below">
+  <img src="docs/running.jpg" width="240" alt="During a session: 19:59 left above the +5 min button, with a Stop button below">
 </p>
 
 ## Get it

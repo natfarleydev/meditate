@@ -1,8 +1,8 @@
 import { setAudioModeAsync, useAudioPlayer } from 'expo-audio';
 import { useKeepAwake } from 'expo-keep-awake';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
-import { ImageBackground, Pressable, StyleSheet, Text, View } from 'react-native';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { Animated, Easing, ImageBackground, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { addFiveMinutes, bellDueOnPress, strikesDue, timeLeft } from './src/session.ts';
 
 const NO_SESSION = 0;
@@ -24,6 +24,20 @@ const photo = photos[Math.floor(Math.random() * photos.length)];
 
 // Without this, the iPhone silent switch mutes the bells.
 void setAudioModeAsync({ playsInSilentMode: true });
+
+// NN/g: 100-500 ms, ease-out for things that enter. Opacity only, so nothing moves.
+function FadeIn({ children }: { children: ReactNode }) {
+  const opacity = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration: 300,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: Platform.OS !== 'web',
+    }).start();
+  }, [opacity]);
+  return <Animated.View style={{ opacity }}>{children}</Animated.View>;
+}
 
 export default function App() {
   useKeepAwake();
@@ -66,9 +80,11 @@ export default function App() {
       <StatusBar style="light" />
       <View style={styles.above}>
         {running && (
-          <Text accessibilityRole="timer" accessibilityLabel={`${time} left`} style={styles.time}>
-            {time}
-          </Text>
+          <FadeIn>
+            <Text accessibilityRole="timer" accessibilityLabel={`${time} left`} style={styles.time}>
+              {time}
+            </Text>
+          </FadeIn>
         )}
       </View>
       <Pressable
@@ -81,21 +97,34 @@ export default function App() {
       </Pressable>
       <View style={styles.below}>
         {running && (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => {
-              bell.pause();
-              setEndsAt(NO_SESSION);
-            }}
-            style={({ pressed }) => [styles.stop, pressed && styles.pressed]}
-          >
-            <Text style={styles.stopText}>Stop</Text>
-          </Pressable>
+          <FadeIn>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                bell.pause();
+                setEndsAt(NO_SESSION);
+              }}
+              style={({ pressed }) => [styles.stop, pressed && styles.pressed]}
+            >
+              <Text style={styles.stopText}>Stop</Text>
+            </Pressable>
+          </FadeIn>
         )}
       </View>
     </ImageBackground>
   );
 }
+
+// A glass slab seen from slightly above: lit top edge, thick dark lower edge for its depth.
+const glass = {
+  backgroundColor: 'rgba(0, 0, 0, 0.6)',
+  borderWidth: 1.5,
+  borderBottomWidth: 5,
+  borderTopColor: 'rgba(255, 255, 255, 0.6)',
+  borderLeftColor: 'rgba(255, 255, 255, 0.3)',
+  borderRightColor: 'rgba(255, 255, 255, 0.3)',
+  borderBottomColor: 'rgba(0, 0, 0, 0.75)',
+};
 
 const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', backgroundColor: '#14210f' },
@@ -112,9 +141,7 @@ const styles = StyleSheet.create({
     borderRadius: 42,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.35)',
+    ...glass,
   },
   addText: { color: '#fff', fontSize: 32, fontWeight: '300' },
   stop: {
@@ -122,10 +149,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 32,
     borderRadius: 24,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.35)',
+    ...glass,
   },
   stopText: { color: '#fff', fontSize: 18 },
-  pressed: { opacity: 0.7, transform: [{ scale: 0.96 }] },
+  // Sinks by the depth of the lower edge and loses its lit top, so it sits flush. The size never changes.
+  pressed: {
+    opacity: 0.7,
+    transform: [{ translateY: 3.5 }],
+    borderTopColor: 'rgba(0, 0, 0, 0.6)',
+    borderBottomColor: 'transparent',
+  },
 });

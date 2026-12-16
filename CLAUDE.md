@@ -56,8 +56,9 @@ steps that carry out an approved decision, such as naming, individual tests and 
 
 ## Scope
 
-Decided by the user: the screen stays on during a session. There is no background playback, media
-notification or handling of interruptions such as phone calls.
+Decided by the user: the screen stays on during a session. The buttons look like raised glass and sink
+when pressed. The time left and Stop fade in over 300 ms without moving (NN/g: 100–500 ms, ease-out).
+There is no background playback, media notification or handling of interruptions such as phone calls.
 
 **Rejected.** Do not add:
 
@@ -70,7 +71,10 @@ notification or handling of interruptions such as phone calls.
   before a session if the tab was hidden.
 - Dimming the photo between bells.
 - A different screen reader label on the +5 min button when idle. "Add 5 minutes" is true in both states.
-- A stronger fade or a highlight while a button is pressed. The 0.7 fade already shows the press.
+- A highlight while a button is pressed. The user chose a raised glass slab that sinks when pressed (2026-12-16).
+- `boxShadow` for the glass look. Not checked on iOS or Android. The look uses plain borders only.
+- Fading the time and Stop out when a session ends. A fading Stop could still be pressed.
+- Skipping the fade-in when the system asks for reduced motion. An opacity fade does not move anything.
 
 **Photos come only from unsplash.com**, under the free Unsplash License. No other source, even a freely licensed one, and no
 Unsplash+ photos, which have a different licence. Credit each one in `README.md`.

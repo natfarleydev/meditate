@@ -50,7 +50,7 @@ export default function App() {
       <StatusBar style="light" />
       <View style={styles.above}>
         {running && (
-          <Text accessibilityRole="timer" style={styles.time}>
+          <Text accessibilityRole="timer" accessibilityLabel={`${time} left`} style={styles.time}>
             {time}
           </Text>
         )}

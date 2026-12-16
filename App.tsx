@@ -88,8 +88,8 @@ const styles = StyleSheet.create({
   time: { color: '#fff', fontSize: 72, fontWeight: '200', fontVariant: ['tabular-nums'] },
   add: {
     width: 176,
-    height: 176,
-    borderRadius: 88,
+    height: 84,
+    borderRadius: 42,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'rgba(0, 0, 0, 0.6)',

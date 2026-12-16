@@ -10,7 +10,8 @@ start and every 5 minutes, including at the end.
 1. **Simple, bulletproof code.** This outranks everything below except the user's instructions.
    Prefer fewer moving parts over more features. If it can break and nobody asked for it, remove it.
 2. **Always use `/ponytail`**, on every task, at its default level.
-3. **The panel decides.** See below. No unanimous yes, no change.
+3. **Rejected unless everyone agrees.** The feature set is intentionally limited. The panel below
+   exists to keep things out, not to find a way to let them in.
 4. **Completely offline.** No backend, network requests, analytics, accounts, remote assets or
    over-the-air updates. Photos and audio are bundled.
 5. **TDD exclusively.** Use `/tdd`: one failing test, the least code to pass, repeat. Never write
@@ -32,9 +33,10 @@ five subagents, launched in parallel so they cannot influence each other:
 - **Robustness QA**: prefers architectures that minimise error states, making a failure impossible
   rather than handling it. Asks what states exist and which could be removed.
 
-Give all five the same neutral proposal, including the alternatives and the option of doing
-nothing. Each answers YES or NO with a reason. Act only if all five say YES. On a NO, change the
-proposal to answer the objection and ask again, or drop it. Never outvote or ignore a NO.
+Give all five the same neutral proposal, including the option of doing nothing. Each answers YES or
+NO with a reason. **One NO rejects it.** Doubt counts as a NO, and "cheap to add" is not a reason for
+YES. Do not reword a rejected feature to win votes. List it under Rejected and do not raise it again
+unless the user does.
 
 **They also propose.** Each may suggest ideas to the others from their own point of view. A suggestion
 needs the same unanimous yes.
@@ -44,8 +46,8 @@ needs the same unanimous yes.
 - Anyone can add a question. Questions are shared with all five.
 - One question at a time, even though the skill normally asks several per round. Settle it before
   opening the next.
-- All five answer. If they disagree, each sees the others' reasons and answers again. If they still
-  disagree after that, the idea is dropped.
+- All five answer. If they disagree, each sees the others' reasons and answers once more. Anything
+  short of five YES votes is then rejected.
 - Write settled terms into `GLOSSARY.md`, and an ADR in `docs/adr/` only when the skill calls for one.
 
 The user's explicit instructions are already decided and are not put to a vote. Neither are the
@@ -55,6 +57,10 @@ steps that carry out an approved decision, such as naming, individual tests and 
 
 Decided by the user: the screen stays on during a session. There is no background playback, media
 notification or handling of interruptions such as phone calls.
+
+**Rejected.** Do not add:
+
+- Holding the +5 min button to end the session.
 
 ## Architecture: functional core, thin shell
 
@@ -94,7 +100,9 @@ audio are checked by running the app.
 
 - Expo changes every SDK. Read `https://docs.expo.dev/versions/v<major>.0.0/`, or the installed
   source, before using an API.
-- Add packages with `npx expo install <package>`.
+- Add packages with `npx expo install <package>`. If it adds `expo-audio` to `plugins` in `app.json`,
+  remove it: the plugin only adds microphone and background-audio permissions. If Apple rejects an
+  upload over a missing microphone message, restore that message alone.
 - `ios/` and `android/` are generated. Configure native behaviour in `app.json`, never by hand.
 
 ## Commands

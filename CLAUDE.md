@@ -69,6 +69,8 @@ notification or handling of interruptions such as phone calls.
 - Asking the browser to keep the screen on again after a tab switch. Known limit: reload the page
   before a session if the tab was hidden.
 - Dimming the photo between bells.
+- A different screen reader label on the +5 min button when idle. "Add 5 minutes" is true in both states.
+- A stronger fade or a highlight while a button is pressed. The 0.7 fade already shows the press.
 
 ## Architecture: functional core, thin shell
 

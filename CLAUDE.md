@@ -61,6 +61,8 @@ notification or handling of interruptions such as phone calls.
 **Rejected.** Do not add:
 
 - Holding the +5 min button to end the session.
+- Loading the bell with `downloadFirst`. It leaves the player empty at first, so the start bell can be missed.
+- Keeping the screen awake only during a session. Switching it on and off can fail and lose bells.
 
 ## Architecture: functional core, thin shell
 

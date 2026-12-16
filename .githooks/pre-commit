@@ -1,2 +1,3 @@
 #!/bin/sh
-npm test --silent && npm run typecheck --silent
+# Calls node directly because starting npm takes longer than the tests.
+node --test --test-reporter=dot && node node_modules/typescript/bin/tsc

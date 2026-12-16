@@ -9,9 +9,9 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "build:web": "expo export -p web && node scripts/build-sw.mts",
-    "test": "node --test --test-reporter=dot \"src/**/*.test.ts\" \"web/**/*.test.ts\"",
-    "test:watch": "node --test --watch \"src/**/*.test.ts\" \"web/**/*.test.ts\"",
-    "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsbuildinfo",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "typecheck": "tsc",
     "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {

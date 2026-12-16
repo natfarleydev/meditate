@@ -29,5 +29,6 @@
     "@types/node": "^24.0.0",
     "@types/react": "~19.3.0",
     "typescript": "~6.0.3"
-  }
+  },
+  "license": "CC0-1.0"
 }

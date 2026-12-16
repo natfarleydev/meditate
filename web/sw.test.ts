@@ -26,6 +26,7 @@ function fakeBrowser(site: Record<string, string>) {
       runInNewContext(source, {
         CACHE,
         FILES,
+        Response,
         caches,
         Request: function (url: string) { return { url }; },
         fetch: async () => { throw new Error('offline'); },
@@ -59,4 +60,18 @@ test('a new version replaces the old one', async () => {
   await next.install();
   await next.activate();
   assert.deepEqual(browser.cacheNames(), ['v2']);
+});
+
+test('audio can be fetched in parts, which Safari needs to play it', async () => {
+  const worker = fakeBrowser({ '/bell.m4a': '0123456789' }).startWorker('v1', ['/bell.m4a']);
+  await worker.install();
+
+  const middle = await worker.get('/bell.m4a', { range: 'bytes=2-4' });
+  assert.equal(middle.status, 206);
+  assert.equal(middle.headers.get('content-range'), 'bytes 2-4/10');
+  assert.equal(await middle.text(), '234');
+
+  const rest = await worker.get('/bell.m4a', { range: 'bytes=7-' });
+  assert.equal(rest.headers.get('content-range'), 'bytes 7-9/10');
+  assert.equal(await rest.text(), '789');
 });

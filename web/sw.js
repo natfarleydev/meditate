@@ -12,7 +12,20 @@ addEventListener('fetch', (event) => {
 
 async function respond(request) {
   const cache = await caches.open(CACHE);
-  return (await cache.match(request)) ?? fetch(request);
+  const cached = await cache.match(request);
+  if (!cached) return fetch(request);
+  const range = request.headers.get('range')?.match(/^bytes=(\d+)-(\d*)$/);
+  return range ? part(cached, range) : cached;
+}
+
+async function part(response, [, first, last]) {
+  const body = await response.blob();
+  const start = Number(first);
+  const end = last ? Math.min(Number(last), body.size - 1) : body.size - 1;
+  return new Response(body.slice(start, end + 1, body.type), {
+    status: 206,
+    headers: { 'Content-Range': `bytes ${start}-${end}/${body.size}` },
+  });
 }
 
 addEventListener('activate', (event) => {

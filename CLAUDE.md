@@ -65,6 +65,8 @@ notification or handling of interruptions such as phone calls.
 - Keeping the screen awake only during a session. Switching it on and off can fail and lose bells.
 - A backing behind the time left. It would look like a third button. Choose photos that are dark
   enough behind the time for white text instead.
+- Asking the browser to keep the screen on again after a tab switch. Known limit: reload the page
+  before a session if the tab was hidden.
 
 ## Architecture: functional core, thin shell
 

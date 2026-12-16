@@ -18,7 +18,8 @@ start and every 5 minutes, including at the end.
    logic before its failing test.
 6. **Fast tests.** The whole suite stays under 2 seconds because it runs on every commit. Tests run
    on Node's built-in runner, with no Jest, simulator, real timers or network.
-7. **Commit often**: after every green cycle. Never use `--no-verify`.
+7. **Commit often, straight to `main`**: after every green cycle. This is trunk-based development, so
+   no feature branches. Never use `--no-verify`.
 
 ## The panel
 

@@ -32,7 +32,9 @@ addEventListener('activate', (event) => {
   event.waitUntil(deleteOldCaches());
 });
 
+// GitHub Pages serves every site of one account from the same address, so they share this storage.
 async function deleteOldCaches() {
   const names = await caches.keys();
-  await Promise.all(names.filter((name) => name !== CACHE).map((name) => caches.delete(name)));
+  const old = names.filter((name) => name.startsWith('meditate-') && name !== CACHE);
+  await Promise.all(old.map((name) => caches.delete(name)));
 }

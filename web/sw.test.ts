@@ -55,11 +55,20 @@ test('an installed site opens without a connection', async () => {
 
 test('a new version replaces the old one', async () => {
   const browser = fakeBrowser({ '/': 'the page' });
-  await browser.startWorker('v1', ['/']).install();
-  const next = browser.startWorker('v2', ['/']);
+  await browser.startWorker('meditate-v1', ['/']).install();
+  const next = browser.startWorker('meditate-v2', ['/']);
   await next.install();
   await next.activate();
-  assert.deepEqual(browser.cacheNames(), ['v2']);
+  assert.deepEqual(browser.cacheNames(), ['meditate-v2']);
+});
+
+test("a new version leaves other sites' files alone", async () => {
+  const browser = fakeBrowser({ '/': 'the page' });
+  await browser.startWorker('another-site', ['/']).install();
+  const worker = browser.startWorker('meditate-v1', ['/']);
+  await worker.install();
+  await worker.activate();
+  assert.deepEqual(browser.cacheNames(), ['another-site', 'meditate-v1']);
 });
 
 test('audio can be fetched in parts, which Safari needs to play it', async () => {

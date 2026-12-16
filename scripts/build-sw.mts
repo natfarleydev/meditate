@@ -12,6 +12,7 @@ const worker = readFileSync('web/sw.js', 'utf8');
 const hash = createHash('sha256').update(worker);
 for (const path of paths) hash.update(readFileSync(path));
 
-const urls = paths.map((path) => path.replaceAll('\\', '/').replace(/^dist/, '').replace(/^\/index\.html$/, '/'));
-const header = `const CACHE = '${hash.digest('hex')}';\nconst FILES = ${JSON.stringify(urls)};\n\n`;
+// Relative to sw.js, so the site works at any address.
+const urls = paths.map((path) => path.replaceAll('\\', '/').replace(/^dist\//, './').replace(/^\.\/index\.html$/, './'));
+const header = `const CACHE = 'meditate-${hash.digest('hex')}';\nconst FILES = ${JSON.stringify(urls)};\n\n`;
 writeFileSync('dist/sw.js', header + worker);

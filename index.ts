@@ -8,4 +8,4 @@ import App from './App';
 // the environment is set up appropriately
 registerRootComponent(App);
 
-if (Platform.OS === 'web' && !__DEV__) void navigator.serviceWorker?.register('/sw.js');
+if (Platform.OS === 'web' && !__DEV__) void navigator.serviceWorker?.register('sw.js');

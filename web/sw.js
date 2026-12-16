@@ -1,4 +1,4 @@
-// CACHE and FILES are added to the top of this file by scripts/build-sw.ts.
+// CACHE and FILES are added to the top of this file by scripts/build-sw.mts.
 
 addEventListener('install', (event) => {
   // 'reload' skips the browser's own cache, which could pair an old page with new files.

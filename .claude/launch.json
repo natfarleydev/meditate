@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "web"], "port": 8081 }
+    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "web"], "port": 8081 },
+    { "name": "web-build", "runtimeExecutable": "npx", "runtimeArgs": ["expo", "serve", "--port", "8090"], "port": 8090 }
   ]
 }

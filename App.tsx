@@ -67,7 +67,10 @@ export default function App() {
         {running && (
           <Pressable
             accessibilityRole="button"
-            onPress={() => setEndsAt(NO_SESSION)}
+            onPress={() => {
+              bell.pause();
+              setEndsAt(NO_SESSION);
+            }}
             style={({ pressed }) => [styles.stop, pressed && styles.pressed]}
           >
             <Text style={styles.stopText}>Stop</Text>

@@ -19,7 +19,7 @@ start and every 5 minutes, including at the end.
 6. **Fast tests.** The whole suite stays under 2 seconds because it runs on every commit. Tests run
    on Node's built-in runner, with no Jest, simulator, real timers or network.
 7. **Commit often, straight to `main`**: after every green cycle. This is trunk-based development, so
-   no feature branches. Never use `--no-verify`.
+   no feature branches. A git hook refuses them. Never use `--no-verify`.
 
 ## The panel
 
@@ -123,4 +123,5 @@ npm start              # dev server
 npm run build:web      # offline-capable web build in dist/
 ```
 
-`npm install` enables the pre-commit hook in `.githooks/`, which runs the tests and typecheck.
+`npm install` enables the hooks in `.githooks/`. `pre-commit` runs the tests and typecheck, and
+`reference-transaction` refuses any local branch except `main`.

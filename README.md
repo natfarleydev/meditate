@@ -33,9 +33,8 @@ npm run web    # run it in a browser
 npm test       # run the tests
 ```
 
-Every push to `main` updates the website. To release a new Android version, raise `version` in `app.json`, push, then
-[publish a release](https://github.com/natfarleydev/meditate/releases/new) with a matching tag such as `v0.1.0`.
-The APK is built and attached to it automatically.
+Every push to `main` updates the website. To release a new Android version, raise `version` in `app.json` and push
+to `main`. A release with the APK is then published automatically.
 
 [CLAUDE.md](CLAUDE.md) explains the design and the rules for changing it.
 

@@ -1,35 +1,55 @@
-# Builds an Android APK and attaches it to each published release.
+# Publishes a release with its Android APK whenever main has a version in app.json that has no tag yet.
+# To release: raise "version" in app.json and push to main.
 name: Release APK
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+# Queued, never cancelled, so two quick pushes cannot both publish the same version.
+concurrency: release
 
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - id: version
+        run: |
+          TAG="v$(node -p "require('./app.json').expo.version")"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          # Fails the run if GitHub cannot be reached, rather than taking that as "not released yet".
+          FOUND="$(git ls-remote --tags origin "refs/tags/$TAG")"
+          if [ -n "$FOUND" ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.version.outputs.exists != 'true'
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-java@v6
+      - if: steps.version.outputs.exists != 'true'
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
-      - run: npm ci
-      - run: npx expo prebuild --platform android --no-install
+      - if: steps.version.outputs.exists != 'true'
+        run: npm ci
+      - if: steps.version.outputs.exists != 'true'
+        run: npx expo prebuild --platform android --no-install
       # Phones only: leaves out the two emulator architectures.
       # Expo signs this with its public debug key, which is fine for direct installs but not for Google Play.
-      - run: ./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
+      - if: steps.version.outputs.exists != 'true'
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
         working-directory: android
-      - run: |
+      # The APK is built first, so a failed build publishes nothing. This one command creates the tag too.
+      - if: steps.version.outputs.exists != 'true'
+        run: |
           mv android/app/build/outputs/apk/release/app-release.apk "meditate-$TAG.apk"
-          gh release upload "$TAG" "meditate-$TAG.apk" --clobber
+          gh release create "$TAG" "meditate-$TAG.apk" --target "$GITHUB_SHA" --title "$TAG" --generate-notes \
+            --notes "To install on Android, download \`meditate-$TAG.apk\` below on your phone and open it. Your phone may ask you to allow installs from your browser."
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ steps.version.outputs.tag }}

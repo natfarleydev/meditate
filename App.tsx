@@ -80,7 +80,6 @@ function GlassButton(props: { label: string; spokenLabel?: string; large?: boole
 export default function App() {
   useKeepAwake();
   const [fontLoaded, fontError] = useFonts({ CaesarDressing: require('./assets/fonts/CaesarDressing.ttf') });
-  const { fontScale } = useWindowDimensions();
   const bell = useAudioPlayer(require('./assets/bell.m4a'));
   const [endsAt, setEndsAt] = useState(NO_SESSION);
   const [lastTick, setLastTick] = useState(Date.now);
@@ -127,7 +126,7 @@ export default function App() {
             <View accessible accessibilityRole="timer" accessibilityLabel={`${time} left`} style={styles.time}>
               {/* The font's digits differ in width. Equal spaces stop the time from shifting every second. */}
               {[...time].map((character, i) => (
-                <Text key={i} style={[styles.digit, character !== ':' && { width: 42 * fontScale }]}>
+                <Text key={i} allowFontScaling={false} style={[styles.character, character !== ':' && styles.digit]}>
                   {character}
                 </Text>
               ))}
@@ -162,7 +161,9 @@ const styles = StyleSheet.create({
   above: { flex: 1, justifyContent: 'flex-end', paddingBottom: 32 },
   below: { flex: 1, paddingTop: 32 },
   time: { flexDirection: 'row' },
-  digit: { color: '#fff', fontFamily: 'CaesarDressing', fontSize: 72, textAlign: 'center' },
+  // Already very large, so it ignores the system text size. Scaled up, it would run off a narrow screen.
+  character: { color: '#fff', fontFamily: 'CaesarDressing', fontSize: 72 },
+  digit: { width: 42, textAlign: 'center' },
   button: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: '#14210f' },
   add: { minWidth: 176, minHeight: 84, paddingHorizontal: 24, borderRadius: 42 },
   stop: { minHeight: 48, paddingHorizontal: 32, borderRadius: 24 },

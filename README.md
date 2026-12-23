@@ -6,7 +6,7 @@ A simple meditation timer. One photo, one button, a bell every 5 minutes. It wor
 
 <p>
   <img src="docs/idle.jpg" width="240" alt="Before a session: a forest photo with a +5 min button in the middle">
-  <img src="docs/running.jpg" width="240" alt="During a session: 19:59 left above the +5 min button, with a Stop button below">
+  <img src="docs/running.jpg" width="240" alt="During a session: 20:00 left above the +5 min button, with a Stop button below">
 </p>
 
 ## Get it
@@ -52,6 +52,7 @@ to `main`. A release with the APK is then published automatically.
 - `assets/photos/forest-10.jpg`: photo by [ospreyivy](https://unsplash.com/@ospreyivy) on [Unsplash](https://unsplash.com/photos/lush-green-forest-with-moss-covered-trees-and-ferns-P_DwX8uAEtc).
 - `assets/photos/forest-11.jpg`: photo by [tom_66](https://unsplash.com/@tom_66) on [Unsplash](https://unsplash.com/photos/a-tranquil-stream-flows-through-a-sun-dappled-forest-FkxwAh8JAQ4).
 - `assets/photos/forest-12.jpg`: photo by [joseportiz](https://unsplash.com/@joseportiz) on [Unsplash](https://unsplash.com/photos/a-dirt-path-winds-through-a-dense-forest-5C9TtB9MB0A).
+- `assets/fonts/CaesarDressing.ttf`: font by Open Window, under the [SIL Open Font License](assets/fonts/LICENSE-CaesarDressing).
 - The app icons in `assets/`: Expo's placeholder icons.
 - `.claude/skills/`: MIT, by [Matt Pocock](.claude/skills/LICENSE-mattpocock) and [DietrichGebert](.claude/skills/LICENSE-ponytail).
 

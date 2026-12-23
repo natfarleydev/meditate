@@ -1,8 +1,20 @@
 import { setAudioModeAsync, useAudioPlayer } from 'expo-audio';
+import { useFonts } from 'expo-font';
 import { useKeepAwake } from 'expo-keep-awake';
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { Animated, Easing, ImageBackground, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Animated,
+  Easing,
+  Image,
+  ImageBackground,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { addFiveMinutes, bellDueOnPress, strikesDue, timeLeft } from './src/session.ts';
 
 const NO_SESSION = 0;
@@ -21,7 +33,6 @@ const photos = [
 ];
 const photo = photos[Math.floor(Math.random() * photos.length)];
 
-
 // Without this, the iPhone silent switch mutes the bells.
 void setAudioModeAsync({ playsInSilentMode: true });
 
@@ -39,8 +50,37 @@ function FadeIn({ children }: { children: ReactNode }) {
   return <Animated.View style={{ opacity }}>{children}</Animated.View>;
 }
 
+// `top` is how far the button's top edge sits below the middle of the screen. It lines the blurred photo up with
+// the sharp one behind it, so nothing has to be measured.
+function GlassButton(props: { label: string; spokenLabel?: string; large?: boolean; top: number; onPress: () => void }) {
+  const { width, height } = useWindowDimensions();
+  const size = props.large ? styles.add : styles.stop;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={props.spokenLabel ?? props.label}
+      onPress={props.onPress}
+      style={({ pressed }) => [styles.button, size, pressed && styles.sunk]}
+    >
+      {({ pressed }) => (
+        <>
+          <Image
+            source={photo}
+            blurRadius={24}
+            style={[styles.blurred, { width, height, marginLeft: -width / 2, top: -height / 2 - props.top }]}
+          />
+          <View style={[styles.glass, { borderRadius: size.borderRadius }, pressed && styles.glassPressed]} />
+          <Text style={[styles.label, { fontSize: props.large ? 32 : 18 }]}>{props.label}</Text>
+        </>
+      )}
+    </Pressable>
+  );
+}
+
 export default function App() {
   useKeepAwake();
+  const [fontLoaded, fontError] = useFonts({ CaesarDressing: require('./assets/fonts/CaesarDressing.ttf') });
+  const { fontScale } = useWindowDimensions();
   const bell = useAudioPlayer(require('./assets/bell.m4a'));
   const [endsAt, setEndsAt] = useState(NO_SESSION);
   const [lastTick, setLastTick] = useState(Date.now);
@@ -71,6 +111,9 @@ export default function App() {
     setLastTick(now);
   }
 
+  // If the font fails, the system font is used instead.
+  if (!fontLoaded && !fontError) return null;
+
   return (
     <ImageBackground
       source={photo}
@@ -81,50 +124,35 @@ export default function App() {
       <View style={styles.above}>
         {running && (
           <FadeIn>
-            <Text accessibilityRole="timer" accessibilityLabel={`${time} left`} style={styles.time}>
-              {time}
-            </Text>
+            <View accessible accessibilityRole="timer" accessibilityLabel={`${time} left`} style={styles.time}>
+              {/* The font's digits differ in width. Equal spaces stop the time from shifting every second. */}
+              {[...time].map((character, i) => (
+                <Text key={i} style={[styles.digit, character !== ':' && { width: 42 * fontScale }]}>
+                  {character}
+                </Text>
+              ))}
+            </View>
           </FadeIn>
         )}
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Add 5 minutes"
-        onPress={press}
-        style={({ pressed }) => [styles.add, pressed && styles.pressed]}
-      >
-        <Text style={styles.addText}>+5 min</Text>
-      </Pressable>
+      <GlassButton large label="+5 min" spokenLabel="Add 5 minutes" top={-42} onPress={press} />
       <View style={styles.below}>
         {running && (
           <FadeIn>
-            <Pressable
-              accessibilityRole="button"
+            <GlassButton
+              label="Stop"
+              top={42 + 32}
               onPress={() => {
                 bell.pause();
                 setEndsAt(NO_SESSION);
               }}
-              style={({ pressed }) => [styles.stop, pressed && styles.pressed]}
-            >
-              <Text style={styles.stopText}>Stop</Text>
-            </Pressable>
+            />
           </FadeIn>
         )}
       </View>
     </ImageBackground>
   );
 }
-
-// A glass slab seen from slightly above: lit top edge, thick dark lower edge for its depth.
-const glass = {
-  backgroundColor: 'rgba(0, 0, 0, 0.6)',
-  borderWidth: 1.5,
-  borderBottomWidth: 5,
-  borderTopColor: 'rgba(255, 255, 255, 0.6)',
-  borderLeftColor: 'rgba(255, 255, 255, 0.3)',
-  borderRightColor: 'rgba(255, 255, 255, 0.3)',
-  borderBottomColor: 'rgba(0, 0, 0, 0.75)',
-};
 
 const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', backgroundColor: '#14210f' },
@@ -133,30 +161,36 @@ const styles = StyleSheet.create({
   // Equal space above and below keeps the +5 button central whether or not a session is running.
   above: { flex: 1, justifyContent: 'flex-end', paddingBottom: 32 },
   below: { flex: 1, paddingTop: 32 },
-  time: { color: '#fff', fontSize: 72, fontWeight: '200', fontVariant: ['tabular-nums'] },
-  add: {
-    minWidth: 176,
-    minHeight: 84,
-    paddingHorizontal: 24,
-    borderRadius: 42,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...glass,
+  time: { flexDirection: 'row' },
+  digit: { color: '#fff', fontFamily: 'CaesarDressing', fontSize: 72, textAlign: 'center' },
+  button: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: '#14210f' },
+  add: { minWidth: 176, minHeight: 84, paddingHorizontal: 24, borderRadius: 42 },
+  stop: { minHeight: 48, paddingHorizontal: 32, borderRadius: 24 },
+  blurred: { position: 'absolute', left: '50%', opacity: 0.65 },
+  // A glass slab seen from slightly above: lit top edge, thick dark lower edge for its depth.
+  glass: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    borderWidth: 1.5,
+    borderBottomWidth: 5,
+    borderTopColor: 'rgba(255, 255, 255, 0.75)',
+    borderLeftColor: 'rgba(255, 255, 255, 0.35)',
+    borderRightColor: 'rgba(255, 255, 255, 0.35)',
+    borderBottomColor: 'rgba(0, 0, 0, 0.4)',
   },
-  addText: { color: '#fff', fontSize: 32, fontWeight: '300' },
-  stop: {
-    minHeight: 48,
-    justifyContent: 'center',
-    paddingHorizontal: 32,
-    borderRadius: 24,
-    ...glass,
+  // The shadow above each letter makes it look cut into the glass.
+  label: {
+    color: 'rgba(255, 255, 255, 0.9)',
+    fontFamily: 'CaesarDressing',
+    textShadowColor: 'rgba(0, 0, 0, 0.55)',
+    textShadowOffset: { width: 0, height: -1.2 },
+    textShadowRadius: 1,
   },
-  stopText: { color: '#fff', fontSize: 18 },
   // Sinks by the depth of the lower edge and loses its lit top, so it sits flush. The size never changes.
-  pressed: {
-    opacity: 0.7,
-    transform: [{ translateY: 3.5 }],
-    borderTopColor: 'rgba(0, 0, 0, 0.6)',
+  sunk: { transform: [{ translateY: 3.5 }] },
+  glassPressed: {
+    backgroundColor: 'rgba(255, 255, 255, 0.04)',
+    borderTopColor: 'rgba(0, 0, 0, 0.4)',
     borderBottomColor: 'transparent',
   },
 });

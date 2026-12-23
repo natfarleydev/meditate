@@ -57,7 +57,8 @@ steps that carry out an approved decision, such as naming, individual tests and 
 ## Scope
 
 Decided by the user: the screen stays on during a session. The buttons look like raised glass and sink
-when pressed. The time left and Stop fade in over 300 ms without moving (NN/g: 100–500 ms, ease-out).
+when pressed. A blurred copy of the photo behind the letters gives the contrast, not a dark fill. The letters look
+cut into the glass, even where that lowers contrast. All text is in Caesar Dressing, bundled in `assets/fonts/`. The time left and Stop fade in over 300 ms without moving (NN/g: 100–500 ms, ease-out).
 There is no background playback, media notification or handling of interruptions such as phone calls.
 
 **Rejected.** Do not add:

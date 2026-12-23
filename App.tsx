@@ -67,7 +67,7 @@ function GlassButton(props: { label: string; spokenLabel?: string; large?: boole
           <Image
             source={photo}
             blurRadius={24}
-            style={[styles.blurred, { width, height, marginLeft: -width / 2, top: -height / 2 - props.top }]}
+            style={[styles.blurred, { width, height, top: -height / 2 - props.top }]}
           />
           <View style={[styles.glass, { borderRadius: size.borderRadius }, pressed && styles.glassPressed]} />
           <Text style={[styles.label, { fontSize: props.large ? 32 : 18 }]}>{props.label}</Text>
@@ -167,7 +167,8 @@ const styles = StyleSheet.create({
   button: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: '#14210f' },
   add: { minWidth: 176, minHeight: 84, paddingHorizontal: 24, borderRadius: 42 },
   stop: { minHeight: 48, paddingHorizontal: 32, borderRadius: 24 },
-  blurred: { position: 'absolute', left: '50%', opacity: 0.65 },
+  // Centred by the button. Android puts `left: '50%'` with a negative margin in the wrong place.
+  blurred: { position: 'absolute', opacity: 0.65 },
   // A glass slab seen from slightly above: lit top edge, thick dark lower edge for its depth.
   glass: {
     ...StyleSheet.absoluteFill,

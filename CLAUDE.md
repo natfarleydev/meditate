@@ -76,6 +76,9 @@ There is no background playback, media notification or handling of interruptions
 - `boxShadow` for the glass look. Not checked on iOS or Android. The look uses plain borders only.
 - Fading the time and Stop out when a session ends. A fading Stop could still be pressed.
 - Skipping the fade-in when the system asks for reduced motion. An opacity fade does not move anything.
+- `expo-blur` for the glass. It needs a wrapper on Android and gives only a flat tint below Android 12.
+- Embedding the font at build time on phones. It would need a second way to load the font on the web.
+- Scaling the time left with the system text size. It is already very large and would run off a narrow screen.
 - Checking for a published release instead of the tag before releasing. Tags are made only by the release workflow.
 
 **Photos come only from unsplash.com**, under the free Unsplash License. No other source, even a freely licensed one, and no

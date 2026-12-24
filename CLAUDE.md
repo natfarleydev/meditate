@@ -137,8 +137,36 @@ npm start              # dev server
 npm run build:web      # offline-capable web build in dist/
 ```
 
-To release, raise `version` in `app.json` and push to `main`. `.github/workflows/release.yml` builds the APK
-and publishes the release with its tag. Claude sessions cannot create releases or push tags themselves.
-
 `npm install` enables the hooks in `.githooks/`. `pre-commit` runs the tests and typecheck, and
 `reference-transaction` refuses any local branch except `main`.
+
+## Releasing
+
+Pushing a new version to `main` publishes it: `.github/workflows/release.yml` builds the APK and creates the release
+and its tag. Claude sessions cannot create releases or push tags themselves.
+
+**Before the push:**
+
+1. Set the same new `version` in `app.json`, `package.json` and `package-lock.json` (twice there).
+2. Run `npm run build:web` and use the build in a browser: start, press +5 min again, Stop, then reload offline.
+3. If anything visible or native changed, run a release APK on Android and look at screenshots: idle, running, pressed,
+   and at least three photos. The browser does not prove Android: 0.5.0 looked right on the web and had its blur
+   230 px out of place on Android.
+
+**After the push, the release is done only when every line is true.** Report each one with what you saw:
+
+- The `Pages` and `Release APK` runs for this commit both ended in `success`.
+- `git ls-remote --tags origin vX.Y.Z` gives this commit.
+- `gh api repos/{owner}/{repo}/releases/latest` gives `vX.Y.Z`, with one uploaded APK, and it is not a draft.
+- The APK, downloaded from its public link, matches the release's `digest`, passes `apksigner verify`, and
+  `aapt2 dump badging` shows `versionName` X.Y.Z, `armeabi-v7a` and `arm64-v8a`.
+- The live `sw.js` has the same first line as `dist/sw.js` built from this commit, and lists every photo, the font and
+  the bell. A cloud session needs `natfarleydev.github.io` allowed for this.
+
+If any line is false, fix it and check all of them again. Say plainly which platforms were not tested.
+
+- `Pages` fails with "No artifacts named github-pages": start a new run with `workflow_dispatch`. Re-running the failed
+  job finds two uploads and fails again.
+- Android emulator without `/dev/kvm`: set `ANDROID_I_WANT_MY_TCG=yes` and use `-accel off`. After boot, run `adb root`,
+  `setprop ro.hw_timeout_multiplier 50`, then `stop` and `start`, or Android kills its own slow services and the screen
+  stays black.

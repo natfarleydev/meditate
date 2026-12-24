@@ -56,7 +56,7 @@ steps that carry out an approved decision, such as naming, individual tests and 
 
 ## Scope
 
-Decided by the user: the screen stays on during a session. The buttons look like raised glass and sink
+Decided by the user: the screen stays on during a session. The status bar is always hidden, like a full-screen app. The buttons look like raised glass and sink
 when pressed. A blurred copy of the photo behind the letters gives the contrast, not a dark fill. The letters look
 cut into the glass, even where that lowers contrast. All text is in Caesar Dressing, bundled in `assets/fonts/`. The time left and Stop fade in over 300 ms without moving (NN/g: 100–500 ms, ease-out).
 There is no background playback, media notification or handling of interruptions such as phone calls.
@@ -79,6 +79,8 @@ There is no background playback, media notification or handling of interruptions
 - `expo-blur` for the glass. It needs a wrapper on Android and gives only a flat tint below Android 12.
 - Embedding the font at build time on phones. It would need a second way to load the font on the web.
 - Scaling the time left with the system text size. It is already very large and would run off a narrow screen.
+- Hiding the status bar only during a session. It would come and go at every start and Stop.
+- Hiding Android's navigation bar. It needs a package and hides Back and Home, and the user named only the status bar.
 - Checking for a published release instead of the tag before releasing. Tags are made only by the release workflow.
 
 **Photos come only from unsplash.com**, under the free Unsplash License. No other source, even a freely licensed one, and no

@@ -119,7 +119,7 @@ export default function App() {
       style={styles.screen}
       imageStyle={styles.photo}
     >
-      <StatusBar style="light" />
+      <StatusBar style="light" hidden />
       <View style={styles.above}>
         {running && (
           <FadeIn>
